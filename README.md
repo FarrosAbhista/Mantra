@@ -1,56 +1,86 @@
-# Welcome to your Expo app 👋
+# Mantra
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Teach what you know. Learn what you love. With Mantra.
 
-## Get started
+Mantra is a mobile application built with React Native and Expo, designed as a space for university students to share knowledge, find study buddies, and connect with partners for competitions or projects, both within one campus and across campuses. The project is currently in the **UI slicing** stage with lightweight logic using dummy data.
 
-1. Install dependencies
+## Key Concepts & Features
 
+* **Knowledge Sharing & Academic Discussion**: A collaborative space for students to exchange knowledge within their own campus or across campuses.
+* **Campus Email Verification**: Keeps the community exclusive to verified active students.
+* **Profile, Skill Tagging & Portfolio**: Showcases skills and past work to make finding the right partner easier.
+* **Partner Matching**: Connects peers looking for study sessions, competition teams, or project collaborations based on specific needs.
+* **Chat & Meetup Scheduler**: Bridges online chats into real-world study or collaboration sessions.
+
+## Visual Direction
+
+Mantra features a **neo-brutalism** interface paired with playful character illustrations. UI designs and visual assets are crafted in Figma.
+
+## Tech Stack
+
+* React Native
+* Expo (SDK 58)
+* TypeScript
+* Preview via Expo Go (mobile) & Web
+
+## Project Structure
+
+```text
+Mantra/
+├── assets/             # Illustrations, images, and static assets
+├── scripts/            # Project helper scripts
+├── src/                # Main source code and UI screens
+├── .gitignore
+├── AGENTS.md
+├── app.json            # Expo configuration
+├── LICENSE
+├── package.json
+├── package-lock.json
+├── README.md
+└── tsconfig.json
+```
+
+## Getting Started
+
+1. Clone the repository and move into the project folder:
+   ```bash
+   git clone [https://github.com/FarrosAbhista/Mantra.git](https://github.com/FarrosAbhista/Mantra.git)
+   cd Mantra
+   ```
+
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Start the development server:
+   * For mobile preview with **Expo Go** (scan the QR code in your terminal):
+     ```bash
+     npx expo start
+     ```
+   * For browser preview (**web**):
+     ```bash
+     npx expo start --web
+     ```
 
-   ```bash
-   npx expo start
-   ```
+## Environment Variables
 
-In the output, you'll find options to open the app in a
+* `.env` and `.env*.local` are already ignored via `.gitignore`.
+* No `.env` file is required during the current UI slicing stage.
+* Once connected to a backend or API, do not store sensitive credentials (such as database passwords or private keys) in variables prefixed with `EXPO_PUBLIC_`, as their values are bundled into the built app.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Git Collaboration Workflow
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+* Always run `git pull origin main` before starting a new task.
+* Work on separate branches per feature or screen (for example: `slicing-ui`, `feat/home-ui`).
+* Open a Pull Request to merge changes into `main`.
+* Whenever new packages are added after a `git pull`, run `npm install` again to keep dependencies in sync.
 
-## Get a fresh project
+## Team
 
-When you're ready, run:
+* **Farros Abhista** ([@FarrosAbhista](https://github.com/FarrosAbhista)) - Maintainer
+* **byn** ([@MuhamadAbyanN](https://github.com/MuhamadAbyanN)) - Collaborator
 
-```bash
-npm run reset-project
-```
+## License
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This project is licensed under the **MIT License**. See the `LICENSE` file for details.
