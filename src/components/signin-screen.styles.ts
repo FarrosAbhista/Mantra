@@ -4,6 +4,8 @@ import { space, textStyles } from '@/constants/tokens';
 
 export const DESIGN_WIDTH = 393;
 export const DESIGN_HEIGHT = 852;
+export const BOTTOM_ART_TOP = 592;
+export const BOTTOM_ART_HEIGHT = DESIGN_HEIGHT - BOTTOM_ART_TOP;
 export const FORM_MAX_WIDTH = 350;
 export const BUTTON_SHADOW = { x: space[2], y: space[2] };
 
@@ -16,10 +18,15 @@ export const styles = StyleSheet.create({
   decorations: {
     ...StyleSheet.absoluteFill,
   },
+  bottomArtCanvas: {
+    height: BOTTOM_ART_HEIGHT,
+    position: 'absolute',
+    width: DESIGN_WIDTH,
+  },
   topMascotCluster: {
     height: 166.086,
     position: 'absolute',
-    right: -42.236,
+    right: -12,
     top: 90,
     width: 187.236,
   },
@@ -33,11 +40,11 @@ export const styles = StyleSheet.create({
   },
   wavingHand: {
     height: 41.488,
-    left: 2, // geser deketin ke arah maskot kuning
+    left: 2,
     position: 'absolute',
     top: 80,
+    transform: [{ scaleX: -1 }, { rotate: '20deg' }],
     width: 40.802,
-    transform: [{ scaleX: -1 }, { rotate: '20deg' }], // flip horizontal biar jari ngadep kiri
   },
   yellowArcFrame: {
     alignItems: 'center',
@@ -45,6 +52,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 208,
     position: 'absolute',
+    top: 599.93 - BOTTOM_ART_TOP,
     width: 294.565,
   },
   yellowArc: {
@@ -58,6 +66,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 295,
     position: 'absolute',
+    top: 593 - BOTTOM_ART_TOP,
     width: 189.602,
   },
   blueArc: {
@@ -71,6 +80,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 49,
     position: 'absolute',
+    top: 633 - BOTTOM_ART_TOP,
     width: 225.133,
   },
   yellowMascot: {
@@ -84,6 +94,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 281,
     position: 'absolute',
+    top: 761 - BOTTOM_ART_TOP,
     width: 140.411,
   },
   lavenderMascot: {
@@ -97,6 +108,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 71,
     position: 'absolute',
+    top: 752 - BOTTOM_ART_TOP,
     width: 136.521,
   },
   pinkMascot: {
@@ -110,6 +122,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: -103,
     position: 'absolute',
+    top: 700 - BOTTOM_ART_TOP,
     width: 263.575,
   },
   mintHeart: {
@@ -121,6 +134,7 @@ export const styles = StyleSheet.create({
     height: 138.991,
     left: 169,
     position: 'absolute',
+    top: 742 - BOTTOM_ART_TOP,
     width: 144,
   },
   keyboardAvoidingView: {
@@ -146,10 +160,14 @@ export const styles = StyleSheet.create({
   headline: {
     ...textStyles.headingH1,
     fontFamily: 'Manrope_800ExtraBold',
+    fontWeight: undefined,
+    includeFontPadding: false,
   },
   subtitle: {
     ...textStyles.body1,
     fontFamily: 'Manrope_400Regular',
+    fontWeight: undefined,
+    includeFontPadding: false,
   },
   form: {
     alignSelf: 'flex-start',
@@ -166,11 +184,15 @@ export const styles = StyleSheet.create({
   forgotPasswordText: {
     ...textStyles.body2,
     fontFamily: 'Manrope_300Light',
+    fontWeight: undefined,
+    includeFontPadding: false,
     textAlign: 'right',
   },
   validationMessage: {
     ...textStyles.body2,
     fontFamily: 'Manrope_300Light',
+    fontWeight: undefined,
+    includeFontPadding: false,
   },
   buttonRow: {
     alignItems: 'flex-start',

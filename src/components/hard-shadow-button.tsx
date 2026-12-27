@@ -59,7 +59,8 @@ export function HardShadowButton({
       style={[
         styles.container,
         {
-          height: height + buttonShadow.y,
+          paddingBottom: buttonShadow.y,
+          paddingRight: buttonShadow.x,
           width: width + buttonShadow.x,
         },
       ]}>
@@ -69,10 +70,8 @@ export function HardShadowButton({
           styles.shadowLayer,
           {
             backgroundColor: shadowColor ?? theme.shadow.hard,
-            height,
             left: buttonShadow.x,
             top: buttonShadow.y,
-            width,
           },
         ]}
       />
@@ -85,8 +84,7 @@ export function HardShadowButton({
             backgroundColor: fillColor ?? theme.accent.yellow,
             borderColor: borderColor ?? theme.neutral.black,
             borderWidth,
-            height,
-            width,
+            minHeight: height,
           },
           pressed && {
             transform: [
@@ -96,6 +94,10 @@ export function HardShadowButton({
           },
         ]}>
         <Text
+          adjustsFontSizeToFit
+          allowFontScaling={false}
+          minimumFontScale={0.7}
+          numberOfLines={1}
           style={[
             styles.label,
             {
@@ -122,19 +124,22 @@ const styles = StyleSheet.create({
     borderRadius: radius.none,
     justifyContent: 'center',
     paddingHorizontal: space[10],
-    position: 'absolute',
-    left: 0,
-    top: 0,
+    width: '100%',
   },
   label: {
     ...textStyles.headingH2,
     fontFamily: 'Manrope_700Bold',
     fontSize: font.size[28],
     fontWeight: font.weight.bold,
+    includeFontPadding: false,
     lineHeight: font.lineHeight[28],
     textAlign: 'center',
+    textAlignVertical: 'center',
+    width: '100%',
   },
   shadowLayer: {
+    bottom: 0,
     position: 'absolute',
+    right: 0,
   },
 });

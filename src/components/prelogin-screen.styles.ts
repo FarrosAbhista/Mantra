@@ -4,10 +4,30 @@ import { font, shadow, space, textStyles } from '@/constants/tokens';
 
 export const DESIGN_WIDTH = 393;
 export const DESIGN_HEIGHT = 852;
+export const TOP_GROUP_HEIGHT = 365;
+export const MIDDLE_GROUP_TOP = 383;
+export const MIDDLE_GROUP_HEIGHT = 230;
+export const BOTTOM_GROUP_TOP = 632;
+export const BOTTOM_GROUP_HEIGHT = 220;
 
 export const styles = StyleSheet.create({
-  designCanvas: {
-    height: DESIGN_HEIGHT,
+  viewport: {
+    flex: 1,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  topGroup: {
+    height: TOP_GROUP_HEIGHT,
+    position: 'absolute',
+    width: DESIGN_WIDTH,
+  },
+  middleGroup: {
+    height: MIDDLE_GROUP_HEIGHT,
+    position: 'absolute',
+    width: DESIGN_WIDTH,
+  },
+  bottomGroup: {
+    height: BOTTOM_GROUP_HEIGHT,
     position: 'absolute',
     width: DESIGN_WIDTH,
   },
@@ -29,7 +49,7 @@ export const styles = StyleSheet.create({
     height: 86.637,
     left: 28,
     position: 'absolute',
-    top: 826,
+    top: 826 - BOTTOM_GROUP_TOP,
     width: 139,
   },
   orangeArcFrame: {
@@ -38,7 +58,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 203.22,
     position: 'absolute',
-    top: 680.93,
+    top: 680.93 - BOTTOM_GROUP_TOP,
     width: 294.565,
   },
   redArcFrame: {
@@ -47,7 +67,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     left: 228,
     position: 'absolute',
-    top: 634,
+    top: 634 - BOTTOM_GROUP_TOP,
     width: 294.565,
   },
   bottomArc: {
@@ -99,30 +119,31 @@ export const styles = StyleSheet.create({
     ...textStyles.headingH1,
     fontFamily: 'Manrope_800ExtraBold',
     fontSize: font.size[32],
-    fontWeight: font.weight.extrabold,
+    fontWeight: undefined,
+    includeFontPadding: false,
+    left: 15,
     lineHeight: font.lineHeight[32],
     position: 'absolute',
-    left: 15,
-    width: 348,
+    right: 15,
   },
   firstHeadline: {
-    top: 383,
+    top: 383 - MIDDLE_GROUP_TOP,
   },
   secondHeadline: {
-    top: 425,
+    top: 425 - MIDDLE_GROUP_TOP,
   },
   headlineUnderline: {
     height: 4.29,
     left: 265,
     position: 'absolute',
-    top: 419.1,
+    top: 419.1 - MIDDLE_GROUP_TOP,
     width: 95.833,
   },
   highlight: {
     height: 31,
     left: space[10],
     position: 'absolute',
-    top: 470,
+    top: 470 - MIDDLE_GROUP_TOP,
     width: 128,
   },
   highlightShadow: {
@@ -143,40 +164,41 @@ export const styles = StyleSheet.create({
     ...textStyles.headingH4,
     fontFamily: 'Manrope_500Medium',
     fontSize: font.size[20],
-    fontWeight: font.weight.medium,
+    fontWeight: undefined,
+    includeFontPadding: false,
     lineHeight: font.lineHeight[20],
   },
   ctaPosition: {
     left: 54,
     position: 'absolute',
-    top: 553,
+    top: 553 - MIDDLE_GROUP_TOP,
   },
   smileyDoodle: {
     height: 27.462,
     left: 346.78,
     position: 'absolute',
-    top: 567.27,
+    top: 567.27 - MIDDLE_GROUP_TOP,
     width: 32.439,
   },
   bottomMintMascot: {
     height: 142.243,
     left: -33,
     position: 'absolute',
-    top: 737,
+    top: 737 - BOTTOM_GROUP_TOP,
     width: 147.701,
   },
   bottomYellowMascot: {
     height: 179.8,
     left: 130,
     position: 'absolute',
-    top: 723,
+    top: 723 - BOTTOM_GROUP_TOP,
     width: 166,
   },
   bottomGreenDome: {
     height: 128,
     left: 240,
     position: 'absolute',
-    top: 814,
+    top: 814 - BOTTOM_GROUP_TOP,
     width: 149,
   },
 });
