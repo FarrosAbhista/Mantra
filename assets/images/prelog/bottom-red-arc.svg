@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="281.502" height="184.234" viewBox="0 0 281.502 184.234" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 13" filter="url(#filter0_g_0_4)">
+<path d="M278.369 14.1741C280.82 35.7291 278.898 57.602 272.738 78.2751C266.578 98.9483 256.327 117.927 242.695 133.894C229.063 149.862 212.378 162.436 193.796 170.744C175.214 179.053 155.18 182.897 135.085 182.009C114.99 181.122 95.3137 175.524 77.4221 165.605C59.5305 155.686 43.8516 141.682 31.473 124.566C19.0944 107.45 10.3125 87.6307 5.73648 66.4834C1.1605 45.3361 0.899981 23.3669 4.97301 2.1L66.2469 15.7827C64.012 27.4522 64.1549 39.5072 66.6659 51.1111C69.1768 62.715 73.9956 73.5903 80.788 82.9823C87.5804 92.3743 96.1837 100.058 106.001 105.501C115.819 110.944 126.615 114.015 137.642 114.502C148.669 114.989 159.661 112.88 169.858 108.321C180.054 103.762 189.21 96.8626 196.69 88.1009C204.17 79.3392 209.795 68.9252 213.175 57.5815C216.555 46.2377 217.609 34.2356 216.264 22.408L278.369 14.1741Z" fill="#E74646"/>
+</g>
+<defs>
+<filter id="filter0_g_0_4" x="3.10308e-09" y="0" width="281.502" height="184.234" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="8904" />
+<feDisplacementMap in="shape" scale="4.1999998092651367" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_4">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
