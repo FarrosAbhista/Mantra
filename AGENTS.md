@@ -81,3 +81,44 @@ If an Expo tool, skill, or doc leaves you guessing, forces a workaround, or give
 Never include secrets or personal data. Show the user the message and get their consent before sending. If they decline, do not ask again this session.
 
 <!-- END EXPO AGENT CLI MANAGED BLOCK -->
+
+
+## Mantra Project Rules
+
+### Project Context & Current Stage
+- **App**: Mantra - campus skill-sharing and study-buddy mobile app ("Teach what you know. Learn what you love.").
+- **Stage**: UI slicing with lightweight local state and dummy data. Do not add backend integrations or real `.env` secrets yet.
+- **App Flow**: Prelogin -> Sign in / Sign up (campus email) -> Home (swipe right to request, left to skip) -> Request (accept/decline) -> It's a Match! -> Connect -> Chat Inbox / Chat Room -> Explore (search & hashtag) -> Profile.
+
+### Design System Source of Truth
+- Always read `DESIGN.md` before creating or editing any screen or UI component.
+- Import all colors, spacing, radii, borders, shadows, and typography from `src/constants/tokens.ts` (`colors[mode]`, `space`, `radius`, `border`, `shadow`, `font`, `textStyles`). Never hardcode raw hex values or magic spacing/border numbers.
+- Do NOT delete or overwrite `src/constants/theme.ts` until all default template imports are removed.
+
+### Visual Style (Neo-Brutalism) & Dark Mode Rules
+- Use `StyleSheet.create` for styling unless instructed otherwise. Do not add NativeWind/Tailwind or extra styling libraries without asking.
+- **Hard shadows**: offset `4,4` (blur `0`) for cards, `2-3` for small buttons, `5-6` for large CTAs. Color comes from `colors[mode].shadow.hard` (`#000000` in Light, `#4D3A7A` in Dark). Always render hard shadows using two stacked `View`s (solid shadow layer behind the foreground box) so edges stay crisp on iOS, Android, and Web.
+- **Borders**: always use `colors[mode].neutral.black` (`#000000`) in both Light and Dark modes (`border.thin` 1 for tags, `border.bold` 2 for cards/buttons/inputs, `border.heavy` 3 for special frames).
+- **Radius**: default `radius.none` (0, boxy style). Use `md` (10), `lg` (15), and `full` (999) for avatars/badges.
+- **Accent text contrast**: text rendered on top of accent colors (`yellow`, `mint`, `lavender`, `pink`, `sky`) MUST always use `neutral.black` (`#000000`) in both Light and Dark modes.
+- **Dark mode background**: replace the Light mode grid background image with solid `colors.dark.neutral.surface` (`#14111A`). Keep accent colors unchanged; only `primary.red` and `primary.blue` shift brighter in Dark mode.
+
+### Typography & Icons
+- **Font**: `Manrope` (130% line-height). Prefer spreading `textStyles.*` from `src/constants/tokens.ts`. When custom font files are loaded, map each weight to its explicit loaded font family variant so weights render consistently on Android.
+- **Icons**: Vuesax Bold style (`20` input, `24` inline, `32` nav/action). Nav buttons are `48x48` boxes with `border.bold` and `4,4` hard shadow (active: red/blue fill with white icon; inactive: white fill with colored icon).
+
+### Core Reusable Components
+- **Primary Button**: `primary.red` fill, white bold text, `border.bold`, shadow `4`.
+- **Secondary Button**: `neutral.white` fill, `text.primary` text, `border.bold`, shadow `3`.
+- **Tab Toggle (Connect/Request)**: active `primary.blue` with white text, inactive `neutral.white`.
+- **Input**: `neutral.white` fill, `border.bold`, shadow `3`, `gray300` placeholder.
+- **Profile Card**: photo and `accent.yellow` info block, `border.bold`, shadow `4`.
+- **Connection Card**: avatar with colored back block, `status.success` online dot, teaching/learning tags, red chat button.
+- **Chat Bubbles**: others = `accent.yellow` left-aligned, user = `primary.blue` right-aligned.
+- **Tag**: padding `2x6`, `border.thin`, Caption Tiny (`8`).
+
+### Code Organization & Workflow
+- Keep only screens and `_layout.tsx` files inside `src/app/`. Place reusable UI in `src/components/`, constants/tokens in `src/constants/`, and dummy data in `src/data/`.
+- When asked to slice a screen from Figma, use the connected **Figma MCP** to inspect the selected frame and follow `DESIGN.md` and `src/constants/tokens.ts`.
+- Never store sensitive credentials (API secrets, database passwords) in `EXPO_PUBLIC_` variables.
+- Work on feature branches (e.g. `slicing-ui`, `feat/home-ui`); never commit directly to `main`.
