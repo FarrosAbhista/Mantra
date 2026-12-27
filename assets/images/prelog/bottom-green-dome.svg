@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="149" height="128" viewBox="0 0 149 128" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Ellipse 14" filter="url(#filter0_g_0_4)">
+<use xlink:href="#stroke0_0_4" fill="#019769"/>
+<mask id="stroke1_0_4" fill="white">
+<use xlink:href="#stroke0_0_4"/>
+</mask>
+<path d="M145 89.7624C145 131.644 118.169 123.328 79.3918 123.328C40.6147 123.328 4 121.715 4 79.8336C4 37.9519 35.4351 4 74.2122 4C112.989 4 145 47.8807 145 89.7624Z" stroke-width="2" stroke="black" mask="url(#stroke1_0_4)"/>
+</g>
+<defs>
+<filter id="filter0_g_0_4" x="0" y="0" width="149" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="2832" />
+<feDisplacementMap in="shape" scale="8" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_4">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<path id="stroke0_0_4" d="M145 89.7624C145 131.644 118.169 123.328 79.3918 123.328C40.6147 123.328 4 121.715 4 79.8336C4 37.9519 35.4351 4 74.2122 4C112.989 4 145 47.8807 145 89.7624Z"/>
+</defs>
+</svg>
