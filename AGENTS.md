@@ -122,3 +122,8 @@ Never include secrets or personal data. Show the user the message and get their 
 - When asked to slice a screen from Figma, use the connected **Figma MCP** to inspect the selected frame and follow `DESIGN.md` and `src/constants/tokens.ts`.
 - Never store sensitive credentials (API secrets, database passwords) in `EXPO_PUBLIC_` variables.
 - Work on feature branches (e.g. `slicing-ui`, `feat/home-ui`); never commit directly to `main`.
+
+### Shared UI and Screen Styles
+- Load Manrope fonts once in `src/app/_layout.tsx`; do not call `useFonts` per screen.
+- Reuse shared components in `src/components/` (`mantra-brand.tsx`, `grid-background.tsx`, `brutal-input.tsx`, `hard-shadow-button.tsx`, `phone-preview-frame.tsx`) before writing duplicate UI.
+- For screens with heavy absolute-positioned decorations, put `StyleSheet.create` in a sibling `*.styles.ts` file; simpler flex/list screens may keep styles in the same file when short.

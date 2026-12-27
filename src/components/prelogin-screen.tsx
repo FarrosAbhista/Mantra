@@ -1,31 +1,15 @@
-import { useFonts } from 'expo-font';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useSyncExternalStore } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  useColorScheme,
-} from 'react-native';
-import {
-  Manrope_500Medium,
-  Manrope_700Bold,
-  Manrope_800ExtraBold,
-} from '@expo-google-fonts/manrope';
+import { Text, View, useColorScheme } from 'react-native';
 
+import { GridBackground } from '@/components/grid-background';
 import { HardShadowButton } from '@/components/hard-shadow-button';
+import { MantraBrand } from '@/components/mantra-brand';
 import { PhonePreviewFrame } from '@/components/phone-preview-frame';
-import {
-  colors,
-  font,
-  shadow,
-  space,
-  textStyles,
-} from '@/constants/tokens';
+import { styles, DESIGN_HEIGHT, DESIGN_WIDTH } from '@/components/prelogin-screen.styles';
+import { colors } from '@/constants/tokens';
 
-const DESIGN_WIDTH = 393;
-const DESIGN_HEIGHT = 852;
 const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
@@ -39,17 +23,8 @@ export function PreloginScreen() {
   const colorScheme = useColorScheme();
   const mode = hasMounted && colorScheme === 'dark' ? 'dark' : 'light';
   const theme = colors[mode];
-  const [fontsLoaded, fontError] = useFonts({
-    Manrope_500Medium,
-    Manrope_700Bold,
-    Manrope_800ExtraBold,
-  });
 
-  if (fontError) {
-    throw fontError;
-  }
-
-  if (!hasMounted || !fontsLoaded) {
+  if (!hasMounted) {
     return null;
   }
 
@@ -65,14 +40,7 @@ export function PreloginScreen() {
       scaleCanvas>
       {({ scale, stageHeight, stageWidth }) => (
         <>
-          {mode === 'light' && (
-            <Image
-              accessibilityIgnoresInvertColors
-              contentFit="fill"
-              source={require('@/assets/images/prelog/grid-background.png')}
-              style={styles.background}
-            />
-          )}
+          <GridBackground mode={mode} />
           <View
             style={[
               styles.designCanvas,
@@ -131,15 +99,7 @@ export function PreloginScreen() {
               />
             </View>
 
-            <View style={styles.brand}>
-              <Image
-                contentFit="fill"
-                source={require('@/assets/images/prelog/logo-mark.svg')}
-                style={styles.logoMark}
-                tintColor={theme.text.brand}
-              />
-              <Text style={[styles.wordmark, { color: theme.text.brand }]}>Mantra</Text>
-            </View>
+            <MantraBrand mode={mode} style={styles.brand} />
 
             <Text numberOfLines={1} style={[styles.headline, styles.firstHeadline]}>
               <Text style={{ color: theme.primary.red }}>Teach</Text>
@@ -216,201 +176,3 @@ export function PreloginScreen() {
     </PhonePreviewFrame>
   );
 }
-
-const styles = StyleSheet.create({
-  background: {
-    bottom: space[0],
-    left: space[0],
-    position: 'absolute',
-    right: space[0],
-    top: space[0],
-  },
-  designCanvas: {
-    height: DESIGN_HEIGHT,
-    position: 'absolute',
-    width: DESIGN_WIDTH,
-  },
-  blueCurveFrame: {
-    alignItems: 'center',
-    height: 261.024,
-    justifyContent: 'center',
-    left: -195,
-    position: 'absolute',
-    top: 100,
-    width: 341.037,
-  },
-  blueCurve: {
-    height: 197.617,
-    transform: [{ rotate: '-13deg' }],
-    width: 304.384,
-  },
-  bottomSkyPeek: {
-    height: 86.637,
-    left: 28,
-    position: 'absolute',
-    top: 826,
-    width: 139,
-  },
-  orangeArcFrame: {
-    alignItems: 'center',
-    height: 330.168,
-    justifyContent: 'center',
-    left: 203.22,
-    position: 'absolute',
-    top: 680.93,
-    width: 294.565,
-  },
-  redArcFrame: {
-    alignItems: 'center',
-    height: 330.168,
-    justifyContent: 'center',
-    left: 228,
-    position: 'absolute',
-    top: 634,
-    width: 294.565,
-  },
-  bottomArc: {
-    height: 180.034,
-    transform: [{ rotate: '-120deg' }],
-    width: 277.302,
-  },
-  lavenderMascotFrame: {
-    alignItems: 'center',
-    height: 167.022,
-    justifyContent: 'center',
-    left: 225,
-    position: 'absolute',
-    top: 22,
-    width: 171.443,
-  },
-  lavenderMascot: {
-    height: 134,
-    transform: [{ rotate: '68deg' }],
-    width: 126,
-  },
-  topMintMascot: {
-    height: 181.961,
-    left: 116,
-    position: 'absolute',
-    top: 147,
-    width: 191.006,
-  },
-  pinkMascotFrame: {
-    alignItems: 'center',
-    height: 166.086,
-    justifyContent: 'center',
-    left: 272,
-    position: 'absolute',
-    top: 169,
-    width: 167.237,
-  },
-  pinkMascot: {
-    height: 130,
-    transform: [{ rotate: '69deg' }],
-    width: 128,
-  },
-  brand: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: space[12],
-    height: 42,
-    left: space[10],
-    position: 'absolute',
-    top: space[40],
-  },
-  logoMark: {
-    height: 30,
-    width: 35,
-  },
-  wordmark: {
-    ...textStyles.headingH1,
-    fontFamily: 'Manrope_800ExtraBold',
-    fontSize: font.size[32],
-    fontWeight: font.weight.extrabold,
-    lineHeight: font.lineHeight[32],
-  },
-  headline: {
-    ...textStyles.headingH1,
-    fontFamily: 'Manrope_800ExtraBold',
-    fontSize: font.size[32],
-    fontWeight: font.weight.extrabold,
-    lineHeight: font.lineHeight[32],
-    position: 'absolute',
-    left: 15,
-    width: 348,
-  },
-  firstHeadline: {
-    top: 383,
-  },
-  secondHeadline: {
-    top: 425,
-  },
-  headlineUnderline: {
-    height: 4.29,
-    left: 265,
-    position: 'absolute',
-    top: 419.1,
-    width: 95.833,
-  },
-  highlight: {
-    height: 31,
-    left: space[10],
-    position: 'absolute',
-    top: 470,
-    width: 128,
-  },
-  highlightShadow: {
-    height: 27,
-    left: shadow.hard.x,
-    position: 'absolute',
-    top: shadow.hard.y,
-    width: 124,
-  },
-  highlightForeground: {
-    alignItems: 'center',
-    height: 27,
-    justifyContent: 'center',
-    position: 'absolute',
-    width: 124,
-  },
-  highlightText: {
-    ...textStyles.headingH4,
-    fontFamily: 'Manrope_500Medium',
-    fontSize: font.size[20],
-    fontWeight: font.weight.medium,
-    lineHeight: font.lineHeight[20],
-  },
-  ctaPosition: {
-    left: 54,
-    position: 'absolute',
-    top: 553,
-  },
-  smileyDoodle: {
-    height: 27.462,
-    left: 346.78,
-    position: 'absolute',
-    top: 567.27,
-    width: 32.439,
-  },
-  bottomMintMascot: {
-    height: 142.243,
-    left: -33,
-    position: 'absolute',
-    top: 737,
-    width: 147.701,
-  },
-  bottomYellowMascot: {
-    height: 179.8,
-    left: 130,
-    position: 'absolute',
-    top: 723,
-    width: 166,
-  },
-  bottomGreenDome: {
-    height: 128,
-    left: 240,
-    position: 'absolute',
-    top: 814,
-    width: 149,
-  },
-});
