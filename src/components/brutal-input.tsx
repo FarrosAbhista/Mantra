@@ -1,4 +1,3 @@
-import { SymbolView } from 'expo-symbols';
 import { Image } from 'expo-image';
 import { forwardRef, useState } from 'react';
 import {
@@ -109,24 +108,16 @@ export const BrutalInput = forwardRef<TextInputInstance, BrutalInputProps>(
                 accessibilityRole="button"
                 onPress={() => setIsPasswordVisible((visible) => !visible)}
                 style={styles.passwordToggle}>
-                {isPasswordVisible ? (
-                  <SymbolView
-                    name={{
-                      android: 'visibility',
-                      ios: 'eye',
-                      web: 'visibility',
-                    }}
-                    size={font.size[20]}
-                    tintColor={theme.text.secondary}
-                  />
-                ) : (
-                  <Image
-                    contentFit="fill"
-                    source={require('@/assets/images/signin/eye-slash.svg')}
-                    style={styles.eyeSlash}
-                    tintColor={theme.text.secondary}
-                  />
-                )}
+                <Image
+                  contentFit="contain"
+                  source={
+                    isPasswordVisible
+                      ? require('@/assets/images/signin/eye.svg')
+                      : require('@/assets/images/signin/eye-slash.svg')
+                  }
+                  style={styles.eyeSlash}
+                  tintColor={theme.text.secondary}
+                />
               </Pressable>
             )}
           </View>

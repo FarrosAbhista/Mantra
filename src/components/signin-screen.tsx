@@ -1,13 +1,12 @@
 import { Image } from 'expo-image';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import {
-  KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   View,
   useColorScheme,
+  type LayoutChangeEvent,
   type TextInputInstance,
 } from 'react-native';
 
@@ -44,11 +43,27 @@ export function SigninScreen() {
   const [validationMessage, setValidationMessage] = useState<string | null>(
     null,
   );
+  const [stableSize, setStableSize] = useState({ height: 0, width: 0 });
   const passwordInputRef = useRef<TextInputInstance>(null);
 
   if (!hasMounted) {
     return null;
   }
+
+  const handleViewportLayout = (event: LayoutChangeEvent) => {
+    if (Platform.OS === 'web') {
+      return;
+    }
+
+    const { height, width } = event.nativeEvent.layout;
+    setStableSize((prev) => {
+      if (Math.abs(width - prev.width) > 1) {
+        return { height, width };
+      }
+
+      return height > prev.height ? { height, width } : prev;
+    });
+  };
 
   const handleSignIn = () => {
     if (!email.trim()) {
@@ -88,13 +103,23 @@ export function SigninScreen() {
         const buttonWidth = formWidth - space[6] - BUTTON_SHADOW.x * 2;
         const signInButtonWidth = Math.round((buttonWidth * 143) / 338);
         const signUpButtonWidth = buttonWidth - signInButtonWidth;
-        const artScale = Math.min(stageWidth / DESIGN_WIDTH, 1.05);
+        const artScale = Math.min(stageWidth / DESIGN_WIDTH, 1);
+        const hasMatchingStableSize =
+          Platform.OS !== 'web' &&
+          stableSize.height > 0 &&
+          Math.abs(stageWidth - stableSize.width) <= 1;
+        const layoutHeight = hasMatchingStableSize
+          ? Math.max(stageHeight, stableSize.height)
+          : stageHeight;
+        const isCompactHeight = layoutHeight < 820;
 
         return (
-          <View style={styles.viewport}>
+          <View onLayout={handleViewportLayout} style={styles.viewport}>
             <GridBackground mode={mode} />
 
-            <View pointerEvents="none" style={styles.decorations}>
+            <View
+              pointerEvents="none"
+              style={[styles.decorations, { height: layoutHeight }]}>
               <View style={styles.topMascotCluster}>
                 <Image
                   contentFit="fill"
@@ -168,139 +193,136 @@ export function SigninScreen() {
               </View>
             </View>
 
-            <KeyboardAvoidingView
-              behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-              style={styles.keyboardAvoidingView}>
-              <ScrollView
-                contentContainerStyle={[
-                  styles.scrollContent,
-                  { minHeight: stageHeight },
-                ]}
-                keyboardShouldPersistTaps="handled"
-                showsVerticalScrollIndicator={false}
-                style={styles.scrollView}>
-                <View style={styles.content}>
-                  <MantraBrand mode={mode} />
+            <View style={styles.content}>
+              <MantraBrand mode={mode} />
 
-                  <View style={styles.header}>
-                    <Text allowFontScaling={false} style={styles.headline}>
-                      <Text style={{ color: theme.primary.red }}>Welcome</Text>
-                      <Text style={{ color: theme.primary.blue }}> back!</Text>
-                    </Text>
-                    <Text
-                      allowFontScaling={false}
-                      style={[styles.subtitle, { color: theme.text.primary }]}>
-                      Learn from peers. Teach what{'\n'}you know
-                    </Text>
-                  </View>
+              <View style={styles.header}>
+                <Text allowFontScaling={false} style={styles.headline}>
+                  <Text style={{ color: theme.primary.red }}>Welcome</Text>
+                  <Text style={{ color: theme.primary.blue }}> back!</Text>
+                </Text>
+                <Text
+                  allowFontScaling={false}
+                  style={[styles.subtitle, { color: theme.text.primary }]}>
+                  Learn from peers. Teach what{'\n'}you know
+                </Text>
+              </View>
 
-                  <View style={[styles.form, { maxWidth: formWidth }]}>
-                    <BrutalInput
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      keyboardType="email-address"
-                      label="enter your college email"
-                      mode={mode}
-                      onChangeText={(value) => {
-                        setEmail(value);
-                        setValidationMessage(null);
-                      }}
-                      onSubmitEditing={() => passwordInputRef.current?.focus()}
-                      placeholder="example@telkomuniversity.ac.id"
-                      returnKeyType="next"
-                      value={email}
-                    />
+              <View
+                style={[
+                  styles.form,
+                  {
+                    gap: isCompactHeight ? space[16] : space[20],
+                    marginTop: isCompactHeight
+                      ? space[24]
+                      : space[40] + space[4],
+                    maxWidth: formWidth,
+                  },
+                ]}>
+                <BrutalInput
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  keyboardType="email-address"
+                  label="enter your college email"
+                  mode={mode}
+                  onChangeText={(value) => {
+                    setEmail(value);
+                    setValidationMessage(null);
+                  }}
+                  onSubmitEditing={() => passwordInputRef.current?.focus()}
+                  placeholder="example@telkomuniversity.ac.id"
+                  returnKeyType="next"
+                  value={email}
+                />
 
-                    <View style={styles.passwordGroup}>
-                      <BrutalInput
-                        ref={passwordInputRef}
-                        autoCapitalize="none"
-                        autoCorrect={false}
-                        label="enter your password"
-                        mode={mode}
-                        onChangeText={(value) => {
-                          setPassword(value);
-                          setValidationMessage(null);
-                        }}
-                        onSubmitEditing={handleSignIn}
-                        placeholder="enter your password here"
-                        returnKeyType="done"
-                        showPasswordToggle
-                        value={password}
-                      />
+                <View style={styles.passwordGroup}>
+                  <BrutalInput
+                    ref={passwordInputRef}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    label="enter your password"
+                    mode={mode}
+                    onChangeText={(value) => {
+                      setPassword(value);
+                      setValidationMessage(null);
+                    }}
+                    onSubmitEditing={handleSignIn}
+                    placeholder="enter your password here"
+                    returnKeyType="done"
+                    showPasswordToggle
+                    value={password}
+                  />
 
-                      <View style={styles.passwordFooter}>
-                        <View style={styles.validationSlot}>
-                          {validationMessage !== null && (
-                            <Text
-                              accessibilityLiveRegion="polite"
-                              adjustsFontSizeToFit
-                              allowFontScaling={false}
-                              minimumFontScale={0.85}
-                              numberOfLines={1}
-                              style={[
-                                styles.validationMessage,
-                                { color: theme.status.danger },
-                              ]}>
-                              {validationMessage}
-                            </Text>
-                          )}
-                        </View>
-
-                        <Pressable
-                          accessibilityRole="link"
-                          onPress={handleForgotPassword}
-                          style={styles.forgotPassword}>
-                          <Text
-                            allowFontScaling={false}
-                            style={[
-                              styles.forgotPasswordText,
-                              { color: theme.primary.blue },
-                            ]}>
-                            forgot password?
-                          </Text>
-                        </Pressable>
-                      </View>
+                  <View style={styles.passwordFooter}>
+                    <View style={styles.validationSlot}>
+                      {validationMessage !== null && (
+                        <Text
+                          accessibilityLiveRegion="polite"
+                          adjustsFontSizeToFit
+                          allowFontScaling={false}
+                          minimumFontScale={0.85}
+                          numberOfLines={1}
+                          style={[
+                            styles.validationMessage,
+                            { color: theme.status.danger },
+                          ]}>
+                          {validationMessage}
+                        </Text>
+                      )}
                     </View>
 
-                    <View style={styles.buttonRow}>
-                      <HardShadowButton
-                        borderColor={theme.neutral.black}
-                        borderWidth={border.bold}
-                        fillColor={theme.primary.red}
-                        fontFamily="Manrope_400Regular"
-                        fontSize={font.size[16]}
-                        height={BRUTAL_INPUT_HEIGHT}
-                        label="SIGN IN"
-                        lineHeight={font.lineHeight[16]}
-                        mode={mode}
-                        onPress={handleSignIn}
-                        shadowColor={theme.shadow.hard}
-                        shadowOffset={BUTTON_SHADOW}
-                        textColor={colors.light.neutral.white}
-                        width={signInButtonWidth}
-                      />
-                      <HardShadowButton
-                        borderColor={theme.neutral.black}
-                        borderWidth={border.bold}
-                        fillColor={theme.primary.blue}
-                        fontFamily="Manrope_400Regular"
-                        fontSize={font.size[16]}
-                        height={BRUTAL_INPUT_HEIGHT}
-                        label="DONT HAVE ACCOUNT"
-                        lineHeight={font.lineHeight[16]}
-                        mode={mode}
-                        onPress={handleSignUp}
-                        shadowColor={theme.shadow.hard}
-                        shadowOffset={BUTTON_SHADOW}
-                        textColor={colors.light.neutral.white}
-                        width={signUpButtonWidth}
-                      />
-                    </View>
+                    <Pressable
+                      accessibilityRole="link"
+                      onPress={handleForgotPassword}
+                      style={styles.forgotPassword}>
+                      <Text
+                        allowFontScaling={false}
+                        style={[
+                          styles.forgotPasswordText,
+                          { color: theme.primary.blue },
+                        ]}>
+                        forgot password?
+                      </Text>
+                    </Pressable>
                   </View>
                 </View>
-              </ScrollView>
-            </KeyboardAvoidingView>
+
+                <View style={styles.buttonRow}>
+                  <HardShadowButton
+                    borderColor={theme.neutral.black}
+                    borderWidth={border.bold}
+                    fillColor={theme.primary.red}
+                    fontFamily="Manrope_400Regular"
+                    fontSize={font.size[16]}
+                    height={BRUTAL_INPUT_HEIGHT}
+                    label="SIGN IN"
+                    lineHeight={font.lineHeight[16]}
+                    mode={mode}
+                    onPress={handleSignIn}
+                    shadowColor={theme.shadow.hard}
+                    shadowOffset={BUTTON_SHADOW}
+                    textColor={colors.light.neutral.white}
+                    width={signInButtonWidth}
+                  />
+                  <HardShadowButton
+                    borderColor={theme.neutral.black}
+                    borderWidth={border.bold}
+                    fillColor={theme.primary.blue}
+                    fontFamily="Manrope_400Regular"
+                    fontSize={font.size[16]}
+                    height={BRUTAL_INPUT_HEIGHT}
+                    label="DONT HAVE ACCOUNT"
+                    lineHeight={font.lineHeight[16]}
+                    mode={mode}
+                    onPress={handleSignUp}
+                    shadowColor={theme.shadow.hard}
+                    shadowOffset={BUTTON_SHADOW}
+                    textColor={colors.light.neutral.white}
+                    width={signUpButtonWidth}
+                  />
+                </View>
+              </View>
+            </View>
           </View>
         );
       }}

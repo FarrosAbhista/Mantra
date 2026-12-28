@@ -16,7 +16,11 @@ export const styles = StyleSheet.create({
     position: 'relative',
   },
   decorations: {
-    ...StyleSheet.absoluteFill,
+    left: space[0],
+    overflow: 'hidden',
+    position: 'absolute',
+    right: space[0],
+    top: space[0],
   },
   bottomArtCanvas: {
     height: BOTTOM_ART_HEIGHT,
@@ -137,17 +141,7 @@ export const styles = StyleSheet.create({
     top: 742 - BOTTOM_ART_TOP,
     width: 144,
   },
-  keyboardAvoidingView: {
-    flex: 1,
-  },
-  scrollView: {
-    flex: 1,
-  },
-  scrollContent: {
-    flexGrow: 1,
-  },
   content: {
-    flexGrow: 1,
     paddingBottom: space[32],
     paddingHorizontal: space[10],
     paddingTop: space[40],
@@ -171,8 +165,6 @@ export const styles = StyleSheet.create({
   },
   form: {
     alignSelf: 'flex-start',
-    gap: space[20],
-    marginTop: space[40] + space[4],
     width: '100%',
   },
   passwordGroup: {
