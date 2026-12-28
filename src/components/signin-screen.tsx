@@ -17,6 +17,7 @@ import { HardShadowButton } from '@/components/hard-shadow-button';
 import { MantraBrand } from '@/components/mantra-brand';
 import { PhonePreviewFrame } from '@/components/phone-preview-frame';
 import {
+  BOTTOM_ART_HEIGHT,
   BUTTON_SHADOW,
   DESIGN_HEIGHT,
   DESIGN_WIDTH,
@@ -83,19 +84,11 @@ export function SigninScreen() {
       designWidth={DESIGN_WIDTH}
       mode={mode}>
       {({ stageHeight, stageWidth }) => {
-        const formWidth = Math.min(
-          FORM_MAX_WIDTH,
-          stageWidth - space[20],
-        );
-        const buttonWidth =
-          formWidth - space[6] - BUTTON_SHADOW.x * 2;
+        const formWidth = Math.min(FORM_MAX_WIDTH, stageWidth - space[20]);
+        const buttonWidth = formWidth - space[6] - BUTTON_SHADOW.x * 2;
         const signInButtonWidth = Math.round((buttonWidth * 143) / 338);
         const signUpButtonWidth = buttonWidth - signInButtonWidth;
-        const decorationBottom = (top: number, height: number) =>
-          stageHeight -
-          top -
-          height -
-          Math.max(0, stageHeight - DESIGN_HEIGHT);
+        const artScale = Math.min(stageWidth / DESIGN_WIDTH, 1.05);
 
         return (
           <View style={styles.viewport}>
@@ -118,78 +111,61 @@ export function SigninScreen() {
 
               <View
                 style={[
-                  styles.yellowArcFrame,
-                  { bottom: decorationBottom(599.93, 330.168) },
+                  styles.bottomArtCanvas,
+                  {
+                    bottom: -(BOTTOM_ART_HEIGHT * (1 - artScale)) / 2,
+                    left: (stageWidth - DESIGN_WIDTH) / 2,
+                    transform: [{ scale: artScale }],
+                  },
                 ]}>
+                <View style={styles.yellowArcFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-arc-one.svg')}
+                    style={styles.yellowArc}
+                  />
+                </View>
+                <View style={styles.blueArcFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-arc-two.svg')}
+                    style={styles.blueArc}
+                  />
+                </View>
+                <View style={styles.yellowMascotFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-yellow-square.svg')}
+                    style={styles.yellowMascot}
+                  />
+                </View>
+                <View style={styles.lavenderMascotFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-lavender-mascot.svg')}
+                    style={styles.lavenderMascot}
+                  />
+                </View>
+                <View style={styles.pinkMascotFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-pink-mascot.svg')}
+                    style={styles.pinkMascot}
+                  />
+                </View>
+                <View style={styles.mintHeartFrame}>
+                  <Image
+                    contentFit="fill"
+                    source={require('@/assets/images/signin/bottom-mint-heart.svg')}
+                    style={styles.mintHeart}
+                  />
+                </View>
                 <Image
                   contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-arc-one.svg')}
-                  style={styles.yellowArc}
+                  source={require('@/assets/images/signin/bottom-mint-trapezoid.svg')}
+                  style={styles.mintTrapezoid}
                 />
               </View>
-              <View
-                style={[
-                  styles.blueArcFrame,
-                  { bottom: decorationBottom(593, 283.416) },
-                ]}>
-                <Image
-                  contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-arc-two.svg')}
-                  style={styles.blueArc}
-                />
-              </View>
-              <View
-                style={[
-                  styles.yellowMascotFrame,
-                  { bottom: decorationBottom(633, 226.927) },
-                ]}>
-                <Image
-                  contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-yellow-square.svg')}
-                  style={styles.yellowMascot}
-                />
-              </View>
-              <View
-                style={[
-                  styles.lavenderMascotFrame,
-                  { bottom: decorationBottom(761, 132.84) },
-                ]}>
-                <Image
-                  contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-lavender-mascot.svg')}
-                  style={styles.lavenderMascot}
-                />
-              </View>
-              <View
-                style={[
-                  styles.pinkMascotFrame,
-                  { bottom: decorationBottom(752, 134.628) },
-                ]}>
-                <Image
-                  contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-pink-mascot.svg')}
-                  style={styles.pinkMascot}
-                />
-              </View>
-              <View
-                style={[
-                  styles.mintHeartFrame,
-                  { bottom: decorationBottom(700, 263.799) },
-                ]}>
-                <Image
-                  contentFit="fill"
-                  source={require('@/assets/images/signin/bottom-mint-heart.svg')}
-                  style={styles.mintHeart}
-                />
-              </View>
-              <Image
-                contentFit="fill"
-                source={require('@/assets/images/signin/bottom-mint-trapezoid.svg')}
-                style={[
-                  styles.mintTrapezoid,
-                  { bottom: decorationBottom(742, 138.991) },
-                ]}
-              />
             </View>
 
             <KeyboardAvoidingView
@@ -207,11 +183,13 @@ export function SigninScreen() {
                   <MantraBrand mode={mode} />
 
                   <View style={styles.header}>
-                    <Text style={styles.headline}>
+                    <Text allowFontScaling={false} style={styles.headline}>
                       <Text style={{ color: theme.primary.red }}>Welcome</Text>
                       <Text style={{ color: theme.primary.blue }}> back!</Text>
                     </Text>
-                    <Text style={[styles.subtitle, { color: theme.text.primary }]}>
+                    <Text
+                      allowFontScaling={false}
+                      style={[styles.subtitle, { color: theme.text.primary }]}>
                       Learn from peers. Teach what{'\n'}you know
                     </Text>
                   </View>
@@ -251,30 +229,39 @@ export function SigninScreen() {
                         value={password}
                       />
 
-                      <Pressable
-                        accessibilityRole="link"
-                        onPress={handleForgotPassword}
-                        style={styles.forgotPassword}>
-                        <Text
-                          style={[
-                            styles.forgotPasswordText,
-                            { color: theme.primary.blue },
-                          ]}>
-                          forgot password?
-                        </Text>
-                      </Pressable>
-                    </View>
+                      <View style={styles.passwordFooter}>
+                        <View style={styles.validationSlot}>
+                          {validationMessage !== null && (
+                            <Text
+                              accessibilityLiveRegion="polite"
+                              adjustsFontSizeToFit
+                              allowFontScaling={false}
+                              minimumFontScale={0.85}
+                              numberOfLines={1}
+                              style={[
+                                styles.validationMessage,
+                                { color: theme.status.danger },
+                              ]}>
+                              {validationMessage}
+                            </Text>
+                          )}
+                        </View>
 
-                    {validationMessage !== null && (
-                      <Text
-                        accessibilityLiveRegion="polite"
-                        style={[
-                          styles.validationMessage,
-                          { color: theme.status.danger },
-                        ]}>
-                        {validationMessage}
-                      </Text>
-                    )}
+                        <Pressable
+                          accessibilityRole="link"
+                          onPress={handleForgotPassword}
+                          style={styles.forgotPassword}>
+                          <Text
+                            allowFontScaling={false}
+                            style={[
+                              styles.forgotPasswordText,
+                              { color: theme.primary.blue },
+                            ]}>
+                            forgot password?
+                          </Text>
+                        </Pressable>
+                      </View>
+                    </View>
 
                     <View style={styles.buttonRow}>
                       <HardShadowButton
@@ -283,7 +270,6 @@ export function SigninScreen() {
                         fillColor={theme.primary.red}
                         fontFamily="Manrope_400Regular"
                         fontSize={font.size[16]}
-                        fontWeight={font.weight.regular}
                         height={BRUTAL_INPUT_HEIGHT}
                         label="SIGN IN"
                         lineHeight={font.lineHeight[16]}
@@ -300,7 +286,6 @@ export function SigninScreen() {
                         fillColor={theme.primary.blue}
                         fontFamily="Manrope_400Regular"
                         fontSize={font.size[16]}
-                        fontWeight={font.weight.regular}
                         height={BRUTAL_INPUT_HEIGHT}
                         label="DONT HAVE ACCOUNT"
                         lineHeight={font.lineHeight[16]}
