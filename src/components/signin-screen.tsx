@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import {
   Platform,
@@ -90,7 +91,7 @@ export function SigninScreen() {
   };
 
   const handleSignUp = () => {
-    // TODO: navigate to sign-up
+    router.push('/signup');
   };
 
   return (
