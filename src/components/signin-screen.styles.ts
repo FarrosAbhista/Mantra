@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   topMascotCluster: {
     height: 166.086,
     position: 'absolute',
-    right: -12,
+    right: -42.236,
     top: 90,
     width: 187.236,
   },
@@ -178,8 +178,18 @@ export const styles = StyleSheet.create({
   passwordGroup: {
     gap: space[6],
   },
+  passwordFooter: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: space[8],
+    justifyContent: 'space-between',
+    minHeight: textStyles.body2.lineHeight,
+  },
+  validationSlot: {
+    flex: 1,
+  },
   forgotPassword: {
-    alignSelf: 'flex-end',
+    flexShrink: 0,
   },
   forgotPasswordText: {
     ...textStyles.body2,

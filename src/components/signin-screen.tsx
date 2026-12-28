@@ -190,7 +190,7 @@ export function SigninScreen() {
                     <Text
                       allowFontScaling={false}
                       style={[styles.subtitle, { color: theme.text.primary }]}>
-                      Learn from peers.{'\n'}Teach what you know
+                      Learn from peers. Teach what{'\n'}you know
                     </Text>
                   </View>
 
@@ -229,31 +229,39 @@ export function SigninScreen() {
                         value={password}
                       />
 
-                      <Pressable
-                        accessibilityRole="link"
-                        onPress={handleForgotPassword}
-                        style={styles.forgotPassword}>
-                        <Text
-                          allowFontScaling={false}
-                          style={[
-                            styles.forgotPasswordText,
-                            { color: theme.primary.blue },
-                          ]}>
-                          forgot password?
-                        </Text>
-                      </Pressable>
-                    </View>
+                      <View style={styles.passwordFooter}>
+                        <View style={styles.validationSlot}>
+                          {validationMessage !== null && (
+                            <Text
+                              accessibilityLiveRegion="polite"
+                              adjustsFontSizeToFit
+                              allowFontScaling={false}
+                              minimumFontScale={0.85}
+                              numberOfLines={1}
+                              style={[
+                                styles.validationMessage,
+                                { color: theme.status.danger },
+                              ]}>
+                              {validationMessage}
+                            </Text>
+                          )}
+                        </View>
 
-                    {validationMessage !== null && (
-                      <Text
-                        accessibilityLiveRegion="polite"
-                        style={[
-                          styles.validationMessage,
-                          { color: theme.status.danger },
-                        ]}>
-                        {validationMessage}
-                      </Text>
-                    )}
+                        <Pressable
+                          accessibilityRole="link"
+                          onPress={handleForgotPassword}
+                          style={styles.forgotPassword}>
+                          <Text
+                            allowFontScaling={false}
+                            style={[
+                              styles.forgotPasswordText,
+                              { color: theme.primary.blue },
+                            ]}>
+                            forgot password?
+                          </Text>
+                        </Pressable>
+                      </View>
+                    </View>
 
                     <View style={styles.buttonRow}>
                       <HardShadowButton
@@ -279,7 +287,7 @@ export function SigninScreen() {
                         fontFamily="Manrope_400Regular"
                         fontSize={font.size[16]}
                         height={BRUTAL_INPUT_HEIGHT}
-                        label="SIGN UP"
+                        label="DONT HAVE ACCOUNT"
                         lineHeight={font.lineHeight[16]}
                         mode={mode}
                         onPress={handleSignUp}
